@@ -11,7 +11,7 @@ $guests = isset($_GET['guests']) ? intval($_GET['guests']) : 1;
 $sql = "SELECT * FROM rooms WHERE capacity >= $guests";
 
 if (!empty($search)) {
-    $sql .= " AND room_name LIKE '%$search%'";
+    $sql .= " AND resort_name LIKE '%$search%'";
 }
 
 $rooms = $conn->query($sql);
@@ -219,7 +219,7 @@ h4 {
 
                 <div class="card-body">
 
-                    <h4><?php echo $row['room_name']; ?></h4>
+                    <h4><?php echo $row['resort_name']; ?></h4>
 
                     <p class="text-muted">
                         <?php echo $row['room_type']; ?> • <?php echo $row['capacity']; ?> Guests

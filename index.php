@@ -1,422 +1,536 @@
-    <?php
-    session_start();
-    include 'conn.php';
-    ?>
+<?php
+session_start();
+include 'conn.php';
+?>
 
-    <!DOCTYPE html>
-    <html>
-    <head>
-    <title>Bataan Province Resorts</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<!DOCTYPE html>
+<html>
+<head>
+<title>ParadiseStay</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
-body {
-    margin: 0;
-    font-family: 'Poppins', Arial, sans-serif;
-    background: #f3fbf7;
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-/* 🌊 NAVBAR (TROPICAL GLASS LUXURY) */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 45px;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-
-    background: rgba(0, 110, 140, 0.75);
-    backdrop-filter: blur(15px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f3fbf7;
+    overflow-x:hidden;
 }
 
-.navbar-brand {
-    font-size: 30px;
-    font-weight: 900;
-    color: white !important;
-    letter-spacing: 1px;
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:18px 45px;
+
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+
+    z-index:1000;
+
+    background:rgba(0,110,140,0.80);
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
 }
 
-.navbar-brand::before {
-    content: "🌴 ";
+.navbar-brand{
+    font-size:32px;
+    font-weight:900;
+    color:white !important;
+    text-decoration:none;
 }
 
-.btn-success {
-    background: linear-gradient(45deg, #00c6ff, #0072ff);
-    border: none;
-    border-radius: 50px;
-    font-weight: bold;
+.navbar-brand::before{
+    content:"🌴 ";
 }
 
-.btn-success:hover {
-    transform: scale(1.05);
-}
-.nav-link-custom {
-    color: white;
-    text-decoration: none;
-    font-weight: 600;
-    position: relative;
-    padding: 6px 10px;
-    transition: 0.3s;
+.nav-link-custom{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
 }
 
-/* underline animation */
-.nav-link-custom::after {
-    content: "";
-    position: absolute;
-    width: 0%;
-    height: 2px;
-    background: #00e0ff;
-    left: 0;
-    bottom: 0;
-    transition: 0.3s;
+/* HERO */
+.hero{
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.35),
+        rgba(0,0,0,0.45)
+    ),
+    url('images/bataan.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    padding:120px 30px 60px;
 }
 
-.nav-link-custom:hover {
-    color: #e0f7ff;
+/* TITLE */
+.hero-title{
+    text-align:center;
+    color:white;
+    margin-bottom:45px;
 }
 
-.nav-link-custom:hover::after {
-    width: 100%;
+.hero-title h1{
+    font-size:60px;
+    font-weight:900;
+    text-shadow:0 6px 25px rgba(0,0,0,0.45);
 }
 
-/* 🌴 HERO (SUNSET BEACH) */
-.hero {
-    background: url('images/bataan.jpg') center/cover no-repeat;
-    height: 90vh;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.hero-title p{
+    font-size:17px;
+    font-weight:500;
+    opacity:0.9;
 }
 
-/* 🌅 OVERLAY */
-.overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(0, 180, 200, 0.25),
-        rgba(255, 140, 80, 0.45)
-    );
+/* RESORT TITLE */
+.section-title{
+    color:white;
+    text-align:center;
+    font-weight:900;
+    margin-bottom:30px;
+    font-size:42px;
+    text-shadow:0 5px 20px rgba(0,0,0,0.3);
 }
 
-/* 🏝 BOOKING BOX (GLASS RESORT STYLE) */
-.booking-box {
-    position: relative;
-    z-index: 2;
-    background: rgba(255,255,255,0.2);
+/* CARD */
+.card{
+    background: rgba(255,255,255,0.14);
+
     backdrop-filter: blur(18px);
-    padding: 50px;
-    border-radius: 30px;
-    width: 80%;
-    max-width: 1100px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-    text-align: center;
-    color: white;
+    -webkit-backdrop-filter: blur(18px);
+
+    border:1px solid rgba(255,255,255,0.20);
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+
+    height:100%;
 }
 
-.booking-title {
-    font-size: 55px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    margin-bottom: 25px;
+/* IMAGE */
+.hotel-img{
+    height:220px;
+    object-fit:cover;
 }
 
-/* GRID */
-.booking-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+/* BODY */
+.card-body{
+    display:flex;
+    flex-direction:column;
 }
 
-/* INPUTS */
-.booking-input {
-    border: none;
-    border-radius: 50px;
-    padding: 18px;
-    width: 100%;
-    background: rgba(255,255,255,0.9);
-    text-align: center;
+/* TEXT */
+.card h4,
+.card p,
+.card strong{
+    color:white;
 }
 
-/* LABEL */
-.input-label {
-    position: absolute;
-    top: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 12px;
-    color: #00796b;
-    font-weight: bold;
-}
-.section-title {
-    color: #2a87c2;
-    font-weight: 800;
-    margin-top: 60px;
-    margin-bottom: 25px;
-    text-align: center;
+.text-muted{
+    color:rgba(255,255,255,0.8) !important;
 }
 
-/* 🌴 FOOTER (SUMMER OCEAN GLOW) */
-.modern-footer {
-    background: linear-gradient(135deg, #0077b6, #00b4d8, #90e0ef);
-    color: white;
-    padding: 80px 0 30px;
-    margin-top: 100px;
-    position: relative;
-    overflow: hidden;
+.description{
+    color:rgba(255,255,255,0.92);
+
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+
+    overflow:hidden;
+
+    min-height:72px;
 }
 
-/* WAVES */
-.modern-footer::before {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 200%;
-    height: 120px;
-    background: url('https://svgshare.com/i/15pX.svg') repeat-x;
-    opacity: 0.4;
-    animation: waveMove 10s linear infinite;
+/* PRICE */
+.price{
+    color:#ffffff;
+    font-size:24px;
+    font-weight:900;
 }
 
-@keyframes waveMove {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+/* AVAILABILITY */
+.availability-box{
+    background: rgba(255,255,255,0.10);
+
+    backdrop-filter: blur(10px);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    border-radius:18px;
+
+    padding:14px;
+
+    margin:14px 0;
 }
 
-/* FOOTER GRID */
-.footer-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px;
-    position: relative;
-    z-index: 2;
+/* ROOM GRID */
+.room-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:8px;
+    margin-top:10px;
 }
 
-.brand {
-    font-size: 30px;
-    font-weight: 900;
+.room-slot{
+    padding:10px 5px;
+    border-radius:10px;
+
+    text-align:center;
+
+    font-size:12px;
+    font-weight:800;
+
+    color:white;
 }
 
-.desc {
-    font-size: 14px;
-    color: #e0f7ff;
-    line-height: 1.6;
+.room-slot.available{
+    background:#198754;
 }
 
-.footer-grid a {
-    color: #e0f7ff;
-    text-decoration: none;
-    display: block;
-    margin-bottom: 8px;
+/* BUTTON */
+.btn-book{
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+
+    border:none;
+
+    border-radius:50px;
+
+    color:white;
+
+    font-weight:700;
+
+    padding:12px;
+
+    transition:0.3s;
+
+    display:block;
 }
 
-.footer-grid a:hover {
-    color: white;
-    transform: translateX(6px);
+.btn-book:hover{
+    transform:scale(1.03);
+    color:white;
 }
 
-.bottom {
-    text-align: center;
-    margin-top: 50px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,255,255,0.2);
-    font-size: 13px;
+/* FOOTER */
+.modern-footer{
+    background:linear-gradient(135deg,#0077b6,#00b4d8,#90e0ef);
+
+    color:white;
+
+    padding:70px 0 25px;
 }
 
-/* 📱 MOBILE */
-@media (max-width: 768px) {
-    .booking-grid {
-        grid-template-columns: 1fr;
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:40px;
+}
+
+.footer-grid a{
+    color:#e0f7ff;
+    text-decoration:none;
+    display:block;
+    margin-bottom:8px;
+}
+
+.brand{
+    font-size:30px;
+    font-weight:900;
+}
+
+.desc{
+    font-size:14px;
+    line-height:1.7;
+}
+
+.bottom{
+    text-align:center;
+    margin-top:40px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,0.2);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .hero{
+        padding:110px 15px 40px;
     }
 
-    .footer-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
+    .hero-title h1{
+        font-size:38px;
     }
 
-    .booking-title {
-        font-size: 32px;
+    .section-title{
+        font-size:28px;
     }
 
-    .navbar {
-        flex-direction: column;
-        gap: 10px;
+    .room-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .navbar{
+        padding:15px;
     }
 }
+
 </style>
-    </head>
+</head>
 
-    <body>
+<body>
 
+<!-- NAVBAR -->
+<nav class="navbar">
 
-<nav class="navbar px-4 py-3 d-flex align-items-center">
-
-
-    <a class="navbar-brand fw-bold fs-2 text-white" href="index.php">
+    <a class="navbar-brand" href="index.php">
         ParadiseStay
     </a>
 
-   
-    <div class="flex-grow-1"></div>
-
-  
     <div class="d-flex align-items-center gap-3">
 
-      <a href="#footer" class="nav-link-custom">About</a>
+        <a href="#footer" class="nav-link-custom">
+            About
+        </a>
 
         <?php if(isset($_SESSION['user'])) { ?>
+
             <a href="logout.php" class="btn btn-danger rounded-pill px-4">
                 Logout
             </a>
+
         <?php } else { ?>
+
             <a href="login.php" class="btn btn-success rounded-pill px-4">
                 Sign In
             </a>
+
         <?php } ?>
 
     </div>
 
 </nav>
 
+<!-- HERO -->
+<div class="hero">
 
-    <div class="hero">
-        <div class="overlay"></div>
+<div class="container">
 
-        <div class="booking-box">
+    <!-- TITLE -->
+    <div class="hero-title">
 
-            <h1 class="booking-title">Bataan Province Resorts</h1>
+        <h1>Bataan Province Resorts</h1>
 
-          
-<form action="rooms.php" method="GET">
-
-    <div class="booking-grid">
-
-        <div class="input-wrapper">
-            <input type="date" name="checkin" class="booking-input" required>
-            <span class="input-label">Check-in</span>
-        </div>
-
-  
-        <div class="input-wrapper">
-            <input type="date" name="checkout" class="booking-input" required>
-            <span class="input-label">Check-out</span>
-        </div>
-
-  
-        <div class="input-wrapper">
-            <select name="guests" class="booking-input" required>
-                <option value="2">1 Room, 2 Guests</option>
-                <option value="4">1 Room, 4 Guests</option>
-                <option value="6">2 Rooms, 4-6 Guests</option>
-            </select>
-            <span class="input-label">Guests</span>
-        </div>
-
-        <div class="input-wrapper d-flex align-items-center justify-content-center">
-            <button type="submit" class="btn btn-success btn-lg rounded-pill px-4 w-100">
-                Search
-            </button>
-        </div>
+        <p>
+            Choose your resort first, then enter your booking details.
+        </p>
 
     </div>
 
-</form>
-        </div>
-    </div>
+    <h2 class="section-title">
+        Find the right resort for you
+    </h2>
 
-    <div class="container">
+    <!-- CARDS -->
+    <div class="row justify-content-center">
 
-        <h2 class="section-title">Find the right hotel for you</h2>
+    <?php
 
-        <div class="row">
+    $rooms = $conn->query("
+        SELECT 
+            r.*,
+            COUNT(rr.id) AS total_rooms,
+            COUNT(CASE WHEN rr.status='booked' THEN 1 END) AS booked_rooms,
+            COUNT(CASE WHEN rr.status='available' THEN 1 END) AS available_rooms
 
-            <?php
-            $rooms = $conn->query("SELECT * FROM rooms LIMIT 3");
+        FROM rooms r
 
-            while($row = $rooms->fetch_assoc()){
-            ?>
+        LEFT JOIN resort_rooms rr 
+        ON r.id = rr.resort_id
 
-            <div class="col-md-4 mb-4">
-                <div class="card">
+        GROUP BY r.id
 
-                    <img src="uploads/<?php echo $row['image']; ?>" class="hotel-img w-100">
+        ORDER BY r.id DESC
+    ");
 
-                    <div class="card-body">
+    while($row = $rooms->fetch_assoc()){
 
-                        <h4><?php echo $row['room_name']; ?></h4>
-                        <p><?php echo $row['description']; ?></p>
-                        <p class="price">₱<?php echo $row['price']; ?>/night</p>
+        $available = $row['available_rooms'];
+
+        $roomSlots = $conn->query("
+            SELECT * FROM resort_rooms
+            WHERE resort_id=".$row['id']."
+            ORDER BY room_number ASC
+        ");
+    ?>
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card">
+
+                <!-- IMAGE -->
+                <img src="uploads/<?= $row['image']; ?>" class="hotel-img w-100">
+
+                <div class="card-body p-3">
+
+                    <!-- NAME -->
+                    <h4 class="fw-bold">
+                        <?= htmlspecialchars($row['resort_name']); ?>
+                    </h4>
+
+                    <!-- TYPE -->
+                    <p class="text-muted mb-2">
+                        <?= htmlspecialchars($row['room_type']); ?>
+                        •
+                        <?= htmlspecialchars($row['capacity']); ?> Guests Capacity
+                    </p>
+
+                    <!-- DESC -->
+                    <p class="description">
+                        <?= htmlspecialchars($row['description']); ?>
+                    </p>
+
+                    <!-- PRICE -->
+                    <p class="price">
+                        ₱<?= number_format($row['price']); ?>/night
+                    </p>
+
+                    <!-- BUTTON -->
+                    <?php if($available <= 0){ ?>
+
+                        <button 
+                            type="button"
+                            class="btn-book text-center text-decoration-none mt-auto"
+                            onclick="alert('No available rooms for this resort.');">
+
+                            Book This Resort
+
+                        </button>
+
+                    <?php } else { ?>
 
                         <?php if(isset($_SESSION['user'])) { ?>
-                            <a href="rooms.php?room_id=<?php echo $row['id']; ?>" class="btn btn-success w-100 rounded-pill">
-                                Check Availability
+
+                            <a href="book.php?id=<?= $row['id']; ?>"
+                               class="btn-book text-center text-decoration-none mt-auto">
+
+                               Book This Resort
+
                             </a>
+
                         <?php } else { ?>
-                            <a href="login.php" class="btn btn-success w-100 rounded-pill">
-                                Login to Book
+
+                            <a href="login.php"
+                               class="btn-book text-center text-decoration-none mt-auto">
+
+                               Login to Book
+
                             </a>
+
                         <?php } ?>
 
-                    </div>
+                    <?php } ?>
 
                 </div>
+
             </div>
 
-            <?php } ?>
+        </div>
+
+    <?php } ?>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="modern-footer" id="footer">
+
+<div class="container">
+
+    <div class="footer-grid">
+
+        <div>
+
+            <h3 class="brand">
+                ParadiseStay
+            </h3>
+
+            <p class="desc">
+                Find and book the best resorts in Bataan with ease.
+                Comfort, convenience, and unforgettable stays.
+            </p>
+
+        </div>
+
+        <div>
+
+            <h4>Explore</h4>
+
+            <a href="index.php">Home</a>
+            <a href="login.php">Login</a>
+
+        </div>
+
+        <div>
+
+            <h4>Support</h4>
+
+            <a href="#">Help Center</a>
+            <a href="#">Booking Guide</a>
+            <a href="#">Contact Us</a>
+
+        </div>
+
+        <div>
+
+            <h4>Contact</h4>
+
+            <p>📍 Bataan, Philippines</p>
+            <p>📞 0912 345 6789</p>
+            <p>✉️ support@paradisestay.com</p>
 
         </div>
 
     </div>
 
-<footer class="modern-footer" id="footer">
+    <div class="bottom">
+        © <?= date("Y"); ?> ParadiseStay. All rights reserved.
+    </div>
 
-        <div class="container">
+</div>
 
-            <div class="footer-grid">
+</footer>
 
-                <div>
-                    <h3 class="brand">ParadiseStay</h3>
-                    <p class="desc">
-                        Find and book the best resorts in Bataan with ease.
-                        Comfort, convenience, and unforgettable stays.
-                    </p>
-                </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-                <div>
-                    <h4>Explore</h4>
-                    <a href="index.php">Home</a>
-                    <a href="rooms.php">Rooms</a>
-                    <a href="login.php">Login</a>
-                </div>
-
-                <div>
-                    <h4>Support</h4>
-                    <a href="#">Help Center</a>
-                    <a href="#">Booking Guide</a>
-                    <a href="#">Contact Us</a>
-                </div>
-
-                <div>
-                    <h4>Contact</h4>
-                    <p>📍 Bataan, Philippines</p>
-                    <p>📞 0912 345 6789</p>
-                    <p>✉️ support@paradisestay.com</p>
-                </div>
-
-            </div>
-
-            <div class="bottom">
-                © <?php echo date("Y"); ?> ParadiseStay. All rights reserved.
-            </div>
-
-        </div>
-
-    </footer>
-
-    </body>
-    </html>
+</body>
+</html>

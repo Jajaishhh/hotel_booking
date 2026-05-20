@@ -9,7 +9,7 @@ if(!isset($_SESSION['user']) || $_SESSION['user']['role'] != 'admin'){
 
 if(isset($_POST['add_resort'])){
 
-    $room_name = mysqli_real_escape_string($conn, $_POST['room_name']);
+    $resort_name = mysqli_real_escape_string($conn, $_POST['resort_name']);
     $room_type = mysqli_real_escape_string($conn, $_POST['room_type']);
     $price = $_POST['price'];
     $capacity = $_POST['capacity'];
@@ -26,8 +26,8 @@ if(isset($_POST['add_resort'])){
         move_uploaded_file($_FILES['image']['tmp_name'], $target);
     }
 
-    $sql = "INSERT INTO rooms (room_name, room_type, price, capacity, description, image, status)
-            VALUES ('$room_name','$room_type','$price','$capacity','$description','$image','$status')";
+    $sql = "INSERT INTO rooms (resort_name, room_type, price, capacity, description, image, status)
+            VALUES ('$resort_name','$room_type','$price','$capacity','$description','$image','$status')";
 
     if($conn->query($sql)){
         header("Location: admin.php");
@@ -182,7 +182,7 @@ label {
 
                 <div class="col-md-6">
                     <label>Resort Name</label>
-                    <input type="text" name="room_name" class="form-control" required>
+                    <input type="text" name="resort_name" class="form-control" required>
                 </div>
 
                 <div class="col-md-6">
